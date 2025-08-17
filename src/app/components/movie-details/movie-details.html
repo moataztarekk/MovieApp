@@ -74,14 +74,12 @@
               style="background-color: #ffc107; border: none;"
               [routerLink]="['/movie', rec.id]">
             {{
-    currentLang === 'ar' ? 'شاهد' :
-    currentLang === 'fr' ? 'Voir' :
-    currentLang === 'zh' ? '查看' :
-    'View'
-  }}
-
+              currentLang === 'ar' ? 'شاهد' :
+              currentLang === 'fr' ? 'Voir' :
+              currentLang === 'zh' ? '查看' :
+              'View'
+            }}
             </a>
-
             <!-- Fav Icon -->
             <i class="fa-solid fa-heart fs-4 ms-2"
               [ngClass]="isInWishlist(rec) ? 'text-danger' : 'text-secondary'"

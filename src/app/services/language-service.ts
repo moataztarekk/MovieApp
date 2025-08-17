@@ -14,14 +14,10 @@ private currentLanguage: BehaviorSubject<string>;
     this.currentLanguage = new BehaviorSubject<string>(savedLang);
     this.language = this.currentLanguage.asObservable();
   }
-
-  //set vaule for currentLanguage
   setLanguage(lang: string): void {
     this.currentLanguage.next(lang);
     localStorage.setItem('lang', lang);
   }
-
-  //get vaule for currentLanguage
   getLanguage(): string {
     return this.currentLanguage.value;
   }

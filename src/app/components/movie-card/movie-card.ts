@@ -17,20 +17,16 @@ wishlist: any[] = [];
   constructor(
     private wishListService: WishListService,
     private router: Router,
-   private LanguageService:LanguageService
+    private LanguageService:LanguageService
   ) {}
 
   ngOnInit(): void {
- this.LanguageService.language.subscribe(lang => {
-      this.currentLang=lang
-      
+    this.LanguageService.language.subscribe(lang => {
+    this.currentLang=lang
     });
 
   }
-
-// Add or remove the movie from wishlist
   toggleFavourite(event: Event): void {
-    // prevent parent navigation/click handlers
     event.stopPropagation();
 
     if (this.isInWishlist()) {
@@ -39,14 +35,9 @@ wishlist: any[] = [];
       this.wishListService.addToWishList(this.movie);
     }
   }
-
-  // Check if the movie is already in wishlist
-
   isInWishlist(): boolean {
     return this.wishListService.getWishList().some((m: any) => m.id === this.movie.id);
   }
-
-// Limit text to a specific number of words
   getLimitedWords(text: string, limit: number): string {
     if (!text) return '';
     const words = text.split(' ');
@@ -54,15 +45,13 @@ wishlist: any[] = [];
       ? text
       : words.slice(0, limit).join(' ') + '...';
   }
-
-// Return a color based on the movie rating
   getRatingColor(rate: number): string {
     if (rate >= 7) {
-      return '#00ff88'; // greenish
+      return '#00ff88';
     } else if (rate >= 5) {
-      return '#ffc107'; // yellow
+      return '#ffc107';
     } else {
-      return '#dc3545'; // red
+      return '#dc3545';
     }
   }
 }

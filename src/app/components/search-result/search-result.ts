@@ -32,8 +32,6 @@ ngOnInit(): void {
     this.term = q;
     this.loadSearchResults();
   });
-
- 
   this.LanguageService.language.subscribe(lang => {
     this.currentLang = lang;
     this.loadSearchResults();
@@ -43,7 +41,7 @@ ngOnInit(): void {
 
 changeLanguageDirection(): void {
     document.documentElement.dir =
-      this.LanguageService.getLanguage() === 'ar' ? 'rtl' : 'ltr';
+    this.LanguageService.getLanguage() === 'ar' ? 'rtl' : 'ltr';
   }
   loadSearchResults(): void {
   const q = this.term.trim();

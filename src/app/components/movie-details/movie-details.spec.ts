@@ -5,18 +5,15 @@ import { MovieDetails } from './movie-details';
 describe('MovieDetails', () => {
   let component: MovieDetails;
   let fixture: ComponentFixture<MovieDetails>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [MovieDetails]
     })
     .compileComponents();
-
     fixture = TestBed.createComponent(MovieDetails);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-
   it('should create', () => {
     expect(component).toBeTruthy();
   });

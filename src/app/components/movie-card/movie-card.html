@@ -1,5 +1,5 @@
 <div class="card h-100 border-0 shadow-sm position-relative">
-  
+
   <div class="position-relative">
     <a [routerLink]="['/movie', movie.id]">
       <img
@@ -32,12 +32,12 @@
         class="btn btn-warning flex-grow-1 text-center fw-medium text-dark rounded-pill py-1"
         [routerLink]="['/movie', movie.id]"
       >
-       {{
-  currentLang === 'ar' ? 'شاهد' :
-  currentLang === 'fr' ? 'Voir' :
-  currentLang === 'zh' ? '查看' :
-  'View'
-}}
+        {{
+          currentLang === 'ar' ? 'شاهد' :
+          currentLang === 'fr' ? 'Voir' :
+          currentLang === 'zh' ? '查看' :
+          'View'
+        }}
       </a>
       <i
         [ngClass]="isInWishlist()? 'fas fa-heart text-danger': 'far fa-heart text-secondary'
